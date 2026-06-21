@@ -16,6 +16,15 @@ class EventPage {
       .toHaveURL(/.*\/events/);
   }
 
+  async verifyEventCardsVisible() {
+
+    await expect(
+      this.page
+        .getByTestId('event-card')
+        .first()
+    ).toBeVisible();
+  }
+
   async openFirstEvent() {
 
     await this.page
